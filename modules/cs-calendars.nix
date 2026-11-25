@@ -11,53 +11,11 @@
       };
     };
 
-    cs-logic = {
+    cs-common = {
       remote = {
         type = "http";
-        url = "https://cal.toostveen.nl/rug/calendar.ics?courseOffering=WBCS030-05.2026-2027.1";
+        url = "https://rooster.rug.nl/maat/api/2026-2027/schedule/e8304396-ad3c-4b94-89d3-0cbd1a2e0464";
       };
-      thunderbird = {
-        enable = true;
-        color = "#33ff33";
-      };
-    };
-    cs-pf = {
-      remote = {
-        type = "http";
-        url = "https://cal.toostveen.nl/rug/calendar.ics?courseOffering=WBCS046-10.2026-2027.1";
-      };
-      thunderbird = {
-        enable = true;
-        color = "#33ff33";
-      };
-    };
-    cs-ics = {
-      remote = {
-        type = "http";
-        url = "https://cal.toostveen.nl/rug/calendar.ics?courseOffering=WBCS005-05.2026-2027.1";
-      };
-      thunderbird = {
-        enable = true;
-        color = "#33ff33";
-      };
-    };
-    cs-dst = {
-      remote = {
-        type = "http";
-        url = "https://cal.toostveen.nl/rug/calendar.ics?courseOffering=WBCS011-05.2026-2027.1";
-      };
-
-      thunderbird = {
-        enable = true;
-        color = "#33ff33";
-      };
-    };
-    cs-arch = {
-      remote = {
-        type = "http";
-        url = "https://cal.toostveen.nl/rug/calendar.ics?courseOffering=WBCS010-05.2026-2027.1";
-      };
-
       thunderbird = {
         enable = true;
         color = "#33ff33";
