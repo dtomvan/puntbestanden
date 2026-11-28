@@ -8,6 +8,9 @@ fleet:
       - --keep-going
       - --max-jobs
       - "1"
+      - --option
+      - max-substitution-jobs
+      - "2"
       - --cores
       - "1"
       - --log-format
