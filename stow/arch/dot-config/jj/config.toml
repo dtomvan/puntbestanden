@@ -1,0 +1,18 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+[user]
+name = "Tom Oostveen"
+email = "tomoostveen.06@gmail.com"
+
+[ui]
+default-command = "log"
+
+[aliases]
+evolve = ["rebase", "-b", "@", "-d", "trunk()"]
+tug = [                                                                                                                  
+  "bookmark",
+  "move",
+  "--from",
+  "heads(::@- & bookmarks())",
+  "--to",
+  "@-"
+]

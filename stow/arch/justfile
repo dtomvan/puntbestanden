@@ -1,0 +1,3 @@
+nvim DIR PORT='3030':
+    ssh boomer systemd-run --working-directory {{DIR}} -r --user nvim --listen 10.0.0.1:{{PORT}} --headless
+    nvim --server 10.0.0.1:{{PORT}} --remote-ui

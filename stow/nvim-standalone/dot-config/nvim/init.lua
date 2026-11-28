@@ -19,6 +19,7 @@ require 'mini.ai'.setup {}
 require 'mini.jump'.setup {}
 require 'mini.jump2d'.setup {}
 require 'mini.cmdline'.setup {}
+require 'mini.completion'.setup {}
 require 'mini.git'.setup {}
 require 'mini.comment'.setup {}
 require 'mini.statusline'.setup {}
@@ -71,6 +72,8 @@ require 'telescope'.setup {}
 vim.keymap.set("n", "<c-e>", function() require 'telescope.builtin'.find_files() end)
 vim.keymap.set("n", "<c-p>", function() require 'telescope.builtin'.live_grep() end)
 
+vim.opt.completeopt:append("nosort")
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('my-lsp-attach', { clear = true }),
   callback = function(ev)
@@ -79,6 +82,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     vim.keymap.set('n', '<leader>a', vim.lsp.buf.code_action, { buffer = buf })
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { buffer = buf })
     vim.keymap.set('n', 'gO', function() require 'telescope.builtin'.lsp_document_symbols() end, { buffer = buf })
+    vim.bo[buf].omnifunc = 'v:lua.MiniCompletion.completefunc_lsp'
   end,
 })
 

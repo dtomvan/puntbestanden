@@ -1,0 +1,25 @@
+#
+# ~/.bashrc
+#
+
+export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias ll='ls -lah'
+alias grep='grep --color=auto'
+alias e='$EDITOR'
+alias pf='just nvim ~/projects/prog-fund-labs'
+alias j=just
+install() {
+	nix profile install --inputs-from $HOME/puntbestanden "nixpkgs#$1"
+}
+PS1='[\u@\h \W]\$ '
+export EDITOR=nvim
+[[ -f /usr/share/bash-preexec/bash-preexec.sh ]] && source /usr/share/bash-preexec/bash-preexec.sh
+eval "$(atuin init bash --disable-up-arrow)"
+# eval "$(starship init bash)"
+
+#vim:ft=bash

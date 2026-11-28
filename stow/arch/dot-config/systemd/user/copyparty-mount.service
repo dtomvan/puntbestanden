@@ -1,0 +1,12 @@
+[Unit]
+Description=Rclone mount for copyparty
+
+[Install]
+WantedBy=default.target
+
+[Service]
+Type=notify
+Restart=on-failure
+SuccessExitStatus=143
+ExecStartPre=mkdir -p /home/tomvd/copyparty
+ExecStart=rclone mount '--cache-dir=%C/rclone' '--poll-interval=10s' '--umask=002' '--vfs-cache-mode=full' toostveen-dav:/ /home/tomvd/copyparty

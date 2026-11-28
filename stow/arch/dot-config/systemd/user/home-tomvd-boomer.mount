@@ -1,0 +1,8 @@
+[Mount]
+What=tomvd@boomer:/home/tomvd
+Where=%h/boomer
+Type=sshfs
+Options=_netdev,user,delay_connect,reconnect,ServerAliveInterval=15,dir_cache=yes,idmap=user,follow_symlinks,transform_symlinks,compression=yes
+
+[Install]
+WantedBy=default.target
