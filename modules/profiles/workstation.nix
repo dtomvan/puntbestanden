@@ -12,7 +12,7 @@
             programs-kdeconnect
 
             services-printing
-            services-sane
+            # services-sane
 
             networking-wireguard
             utilities
