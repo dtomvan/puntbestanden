@@ -107,7 +107,7 @@ in
 
             buckets_j="$(gum spin --title="Calculating buckets..." --show-stdout -- dust -d 0 -j "''${buckets[@]}")"
             total="$(jq -r '.size' <<< "$buckets_j")"
-            total_bytes="$(numfmt --from=iec "$total")"
+            total_bytes="$(numfmt --from=iec-i "$total")"
             other_bytes="$((df_bytes - total_bytes))"
             other="$(numfmt --to=iec "$other_bytes")"
             echo 
