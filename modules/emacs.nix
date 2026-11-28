@@ -85,11 +85,11 @@
           '';
     };
 
-  flake.modules.nixos.profiles-workstation =
-    { self', ... }:
-    {
-      environment.systemPackages = [ self'.packages.myEmacs ];
-    };
+  # flake.modules.nixos.profiles-workstation =
+  #   { self', ... }:
+  #   {
+  #     environment.systemPackages = [ self'.packages.myEmacs ];
+  #   };
 
   flake.modules.homeManager.profiles-workstation = {
     programs.bash.initExtra = # bash
