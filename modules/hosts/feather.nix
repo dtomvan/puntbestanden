@@ -106,7 +106,7 @@
       home.stateVersion = "26.11";
     };
 
-    maid."tomvd@feather" = {
+    maid."tomvd@feather" = { pkgs, ... }: {
       imports = builtins.attrValues {
         inherit (self.modules.maid)
           profiles-workstation
@@ -114,6 +114,22 @@
           themes-catppuccin
           ;
       };
+      packages = [
+        (pkgs.writeShellApplication {
+          name = "pf";
+          runtimeInputs = with pkgs; [
+            openssh
+            neovim
+          ];
+          inheritPath = false;
+          text = ''
+            dir="''${1:-~/projects/prog-fund-labs/}"
+            port="''${2:-3030}"
+            ssh boomer systemd-run --user --working-directory="$dir" -r nvim --headless --listen "10.0.0.1:$port"
+            nvim --remote-ui --server "10.0.0.1:$port"
+          '';
+        })
+      ];
       kconfig.settings.kwinrc.Xwayland.Scale = 1.5;
     };
   };
