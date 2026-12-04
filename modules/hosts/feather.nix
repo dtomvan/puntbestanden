@@ -121,12 +121,14 @@
           runtimeInputs = with pkgs; [
             openssh
             neovim
+            coreutils
           ];
           inheritPath = false;
           text = ''
-            dir="''${1:-~/projects/prog-fund-labs/}"
+            dir="''${1:-/home/tomvd/projects/prog-fund-labs/}"
             port="''${2:-3030}"
             ssh boomer systemd-run --user --working-directory="$dir" -r nvim --headless --listen "10.0.0.1:$port"
+            sleep .5
             nvim --remote-ui --server "10.0.0.1:$port"
           '';
         })

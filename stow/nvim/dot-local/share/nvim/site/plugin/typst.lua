@@ -1,3 +1,4 @@
+vim.o.ut = 500
 local g = vim.api.nvim_create_augroup("typst-ft", { clear = false })
 vim.api.nvim_create_autocmd("FileType", {
     group = g,
@@ -5,8 +6,8 @@ vim.api.nvim_create_autocmd("FileType", {
     callback = function(ev)
         vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
             group = g,
-            buffer = ev.buf,
-            callback = vim.cmd.update,
+            buf = ev.buf,
+            callback = function() vim.cmd.update() end,
         })
     end,
 })

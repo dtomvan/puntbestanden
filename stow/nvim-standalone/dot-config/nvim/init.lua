@@ -59,6 +59,7 @@ vim.o.sw = 4
 vim.o.ts = 4
 vim.o.virtualedit = 'block'
 vim.o.wrap = true
+vim.o.ut = 500
 
 vim.g.mapleader = '<space>'
 
