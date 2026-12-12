@@ -87,6 +87,7 @@
         systemd.services.podman.wantedBy = lib.mkForce [ ];
 
         hardware.bluetooth.enable = true;
+        hardware.cpu.intel.updateMicrocode = true;
 
         environment.stub-ld.enable = false;
 

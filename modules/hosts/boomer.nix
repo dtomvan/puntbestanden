@@ -83,6 +83,8 @@
           ;
       };
 
+      hardware.cpu.amd.updateMicrocode = true;
+
       # <boomer patches from the shared disko config>
       disko.devices.disk.main.content.partitions = {
         BOOT.size = "2G";
