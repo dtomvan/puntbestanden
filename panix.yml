@@ -1,8 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mihakrumpestar/panix/v0.9.0/gen/panix-schema.yaml
 
 fleet:
-  ssh:
-    username: root
   nix:
     build_flags:
       - --keep-going
