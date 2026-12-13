@@ -160,7 +160,7 @@ in
       infra.git-pages = {
         enable = true;
         inherit port;
-        caddyPort = null;
+        proxyPort = null;
       };
 
       services.iocaine = {

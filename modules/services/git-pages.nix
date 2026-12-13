@@ -52,7 +52,7 @@ in
                   git-pages = {
                     settings.server = {
                       pages = "tcp/:3000";
-                      caddy = "tcp/:3001";
+                      proxy = "tcp/:3001";
                       metrics = "tcp/:3002";
                     };
                   };
@@ -205,8 +205,8 @@ in
           type = port;
         };
 
-        caddyPort = mkOption {
-          description = "Port for caddy";
+        proxyPort = mkOption {
+          description = "Port for the reverse proxy";
           default = 3001;
           type = nullOr port;
         };
@@ -228,8 +228,8 @@ in
         infra.git-pages.settings = {
           server = {
             pages = mkOptionDefault "tcp/0.0.0.0:${toString cfg.port}";
-            caddy = mkOptionDefault (
-              if cfg.caddyPort == null then "-" else "tcp/0.0.0.0:${toString cfg.caddyPort}"
+            proxy = mkOptionDefault (
+              if cfg.proxyPort == null then "-" else "tcp/0.0.0.0:${toString cfg.proxyPort}"
             );
             metrics = mkOptionDefault (
               if cfg.metricsPort == null then "-" else "tcp/0.0.0.0:${toString cfg.metricsPort}"
