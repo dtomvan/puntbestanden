@@ -12,6 +12,7 @@
         "boomer"
         "feather"
         "commitit"
+        "rattle"
       ];
       allowedUsers = [
         "tomvd"
