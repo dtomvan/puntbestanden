@@ -73,6 +73,7 @@
           sopsFile = ../../../secrets/forgejo-runner-token.${acfg.runnerName}.secret;
           owner = "forgejo";
           format = "binary";
+          restartUnits = [ "forgejo-runner-default.service" ];
         };
       };
     };
