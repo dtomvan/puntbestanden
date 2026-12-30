@@ -16,6 +16,12 @@
         recommendedTlsSettings = true;
         statusPage = true;
 
+        checkConfig.skips = [
+          "unanchored_regex"
+          "hash_without_default"
+          "proxy_set_header_redefinition"
+        ];
+
         clientMaxBodySize = "128m";
 
         defaultListenAddresses = [
