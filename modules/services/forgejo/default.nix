@@ -65,12 +65,6 @@
           database.type = "postgres";
           lfs.enable = cfg.lfsSupport;
 
-          dump = {
-            enable = true;
-            type = "tar.xz";
-            age = "4w";
-          };
-
           settings = {
             DEFAULT = {
               APP_NAME = "Smederij";
@@ -95,21 +89,6 @@
             repository.DISABLE_DOWNLOAD_SOURCE_ARCHIVES = mkDefault true;
           };
         };
-
-        systemd.services.forgejo-dump.serviceConfig.ExecStart =
-          let
-            dumpCfg = config.services.forgejo.dump;
-          in
-          lib.mkForce (
-            pkgs.writeShellScript "forgejo-dump-start" ''
-              ${lib.getExe' config.services.forgejo.package "forgejo"} \
-              dump \
-              --type ${dumpCfg.type} \
-              --skip-repo-archives \
-              --skip-package-data
-              chmod -R g+r /var/lib/forgejo/dump
-            ''
-          );
 
         # this map may or may not reroute GET and HEAD requests to iocaine,
         # depending on whether or not it's enabled. This allows me to proxy to
