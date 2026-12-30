@@ -60,7 +60,7 @@
             image = "ghcr.io/silverbulletmd/silverbullet:edge-slim";
             pull = "newer";
             ports = [
-              "${toString cfg.silverbulletPort}:3000"
+              "127.0.0.1:${toString cfg.silverbulletPort}:3000"
             ];
             volumes = [
               "${config.services.silverbullet.spaceDir}:/data"
