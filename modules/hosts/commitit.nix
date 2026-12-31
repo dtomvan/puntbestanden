@@ -45,7 +45,6 @@ in
           services-blog
           services-copyparty
           services-forgejo
-          services-hedgedoc
           services-matrix
           services-mautrix-telegram
           services-miniflux
@@ -114,7 +113,7 @@ in
         telegram.enable = true;
       };
 
-      infra.md.enable = true;
+      # infra.md.enable = true;
 
       infra.miniflux = {
         enable = true;
