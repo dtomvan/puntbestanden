@@ -231,9 +231,8 @@ in
               p = cfg.port;
               # reverse proxy (@bartoostveen)
               # Trust that nginx is configured correctly
-              xff-hdr = "x-forwarded-for";
               rproxy = 1;
-              xff-src = "x-real-ip";
+              xff-hdr = "x-real-ip";
               daw = true;
               dont-ban = "aa"; # Do not ban folks that have admin anywhere
             };
